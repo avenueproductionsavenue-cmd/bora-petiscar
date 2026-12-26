@@ -1,0 +1,35 @@
+BORA PETISCAR — VERSÃO COM SALVAMENTO NO NETLIFY
+
+IMPORTANTE
+Esta pasta contém o site e uma função de servidor. Não publique somente o index.html pelo Netlify Drop, pois o painel precisa da função de servidor para salvar as alterações compartilhadas.
+
+COMO PUBLICAR
+1. Crie um repositório no GitHub e envie TODO o conteúdo desta pasta para ele:
+   - index.html
+   - package.json
+   - netlify.toml
+   - pasta netlify/functions/api.mjs
+2. No Netlify, escolha: Adicionar novo site > Importar um projeto existente.
+3. Escolha GitHub e selecione o repositório que acabou de criar.
+4. Nas configurações de compilação, deixe o comando de compilação vazio e a pasta de publicação como: .
+   O arquivo netlify.toml já contém essas configurações.
+5. Antes de usar o painel, abra as configurações do site no Netlify e procure Variáveis de ambiente.
+6. Crie estas DUAS variáveis:
+   ADMIN_PASSWORD = escolha uma senha administrativa forte e exclusiva.
+   TOKEN_SECRET = crie outra senha longa e aleatória, diferente da senha administrativa.
+7. Salve as variáveis e faça uma nova implantação (Deploy) do site.
+
+COMO USAR
+- Abra o endereço publicado do Bora Petiscar.
+- Entre em Área administrativa usando o valor definido em ADMIN_PASSWORD.
+- Toque na foto, no nome ou no preço para editar.
+- Depois de editar, aguarde a mensagem de confirmação de salvamento.
+- O botão “Salvar permanentemente” também envia o cardápio ao armazenamento do Netlify.
+- Os clientes que abrirem/atualizarem o cardápio verão a versão compartilhada.
+
+OBSERVAÇÕES
+- O Netlify hospeda a página e a função; o Netlify Blobs guarda o cardápio compartilhado. Não é necessário criar tabelas manualmente.
+- A primeira publicação precisa ser feita com integração Git para que a função de servidor seja instalada. O envio simples de uma pasta HTML pelo Netlify Drop não publica esta função.
+- Use fotos otimizadas. O envio do cardápio tem limite de aproximadamente 5 MB por salvamento nesta versão; imagens muito grandes podem impedir o salvamento.
+- Não compartilhe a senha administrativa.
+- Se alterar arquivos do site/código, será necessário publicar uma nova implantação. Alterar produtos, preços e fotos pelo painel não exige nova publicação.
